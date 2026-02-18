@@ -4,7 +4,8 @@ import 'app_text.dart';
 
 class TopBar extends StatelessWidget {
   final String title;
-  const TopBar({super.key, required this.title});
+  final VoidCallback? onMenuTap;
+  const TopBar({super.key, required this.title, this.onMenuTap});
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -21,6 +22,14 @@ class TopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
+          if (onMenuTap != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: IconButton(
+                onPressed: onMenuTap,
+                icon: const Icon(Icons.menu, color: Colors.black87),
+              ),
+            ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

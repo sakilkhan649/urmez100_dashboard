@@ -19,6 +19,7 @@ class CircleChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final entries = data.entries.toList();
     return Container(
+      height: 300,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
