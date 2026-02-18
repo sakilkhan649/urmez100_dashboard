@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math' show min, max;
 import 'app_text.dart';
 
 class CircleChart extends StatelessWidget {
@@ -44,7 +45,9 @@ class CircleChart extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              PopupMenuButton<String>(
+              Material(
+                color: Colors.transparent,
+                child: PopupMenuButton<String>(
                 onSelected: (v) => onFilterChange?.call(v),
                 itemBuilder: (context) {
                   const days = [
@@ -84,152 +87,124 @@ class CircleChart extends StatelessWidget {
                     ],
                   ),
                 ),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final w = constraints.maxWidth;
-              final size = w < 280
-                  ? 120.0
-                  : w < 340
-                  ? 140.0
-                  : 160.0;
-              return Center(
-                child: SizedBox(
-                  height: size,
-                  width: size,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Positioned.fill(
-                        child: CustomPaint(
-                          painter: _PiePainter(
-                            values: [
-                              data['Horror'] ?? 0,
-                              data['Drama'] ?? 0,
-                              data['Action'] ?? 0,
-                            ],
-                            colors: [colors[2], colors[1], colors[0]],
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        left: -8,
-                        top: size * 0.19,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Column(
-                              children: [
-                                Container(
-                                  width: 24,
-                                  height: 1,
-                                  color: Colors.grey.shade400,
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 10,
-                                  color: Colors.grey.shade400,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(width: 6),
-                            const AppText(
-                              '30%',
-                              fontSize: 12,
-                              color: Colors.black45,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Positioned(
-                        left: -8,
-                        top: size * 0.5,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Column(
-                              children: [
-                                Container(
-                                  width: 24,
-                                  height: 1,
-                                  color: Colors.grey.shade400,
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 10,
-                                  color: Colors.grey.shade400,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(width: 6),
-                            const AppText(
-                              '20%',
-                              fontSize: 12,
-                              color: Colors.black45,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Positioned(
-                        right: -8,
-                        top: size * 0.42,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const AppText(
-                              '50%',
-                              fontSize: 12,
-                              color: Colors.black87,
-                            ),
-                            const SizedBox(width: 6),
-                            Column(
-                              children: [
-                                Container(
-                                  width: 24,
-                                  height: 1,
-                                  color: Colors.grey.shade400,
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 10,
-                                  color: Colors.grey.shade400,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 16),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: List.generate(entries.length, (i) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Row(
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final w = constraints.maxWidth;
+                final h = constraints.maxHeight;
+                double base = w < 280
+                    ? 120.0
+                    : w < 340
+                    ? 140.0
+                    : 160.0;
+                final size = max(80.0, min(base, h - 80));
+                return Row(
                   children: [
-                    Container(
-                      width: 46,
-                      height: 12,
-                      decoration: BoxDecoration(
-                        color: colors[i],
-                        borderRadius: BorderRadius.circular(4),
+                    SizedBox(
+                      height: size,
+                      width: size,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: _PiePainter(
+                                values: [
+                                  data['Horror'] ?? 0,
+                                  data['Drama'] ?? 0,
+                                  data['Action'] ?? 0,
+                                ],
+                                colors: [colors[2], colors[1], colors[0]],
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            left: -8,
+                            top: size * 0.19,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Column(
+                                  children: [
+                                    Container(width: 24, height: 1, color: Colors.grey.shade400),
+                                    Container(width: 1, height: 10, color: Colors.grey.shade400),
+                                  ],
+                                ),
+                                const SizedBox(width: 6),
+                                const AppText('30%', fontSize: 12, color: Colors.black45),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            left: -8,
+                            top: size * 0.5,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Column(
+                                  children: [
+                                    Container(width: 24, height: 1, color: Colors.grey.shade400),
+                                    Container(width: 1, height: 10, color: Colors.grey.shade400),
+                                  ],
+                                ),
+                                const SizedBox(width: 6),
+                                const AppText('20%', fontSize: 12, color: Colors.black45),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            right: -8,
+                            top: size * 0.42,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const AppText('50%', fontSize: 12, color: Colors.black87),
+                                const SizedBox(width: 6),
+                                Column(
+                                  children: [
+                                    Container(width: 24, height: 1, color: Colors.grey.shade400),
+                                    Container(width: 1, height: 10, color: Colors.grey.shade400),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    AppText(entries[i].key),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: List.generate(entries.length, (i) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 46,
+                                    height: 12,
+                                    decoration: BoxDecoration(color: colors[i], borderRadius: BorderRadius.circular(4)),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  AppText(entries[i].key),
+                                ],
+                              ),
+                            );
+                          }),
+                        ),
+                      ),
+                    ),
                   ],
-                ),
-              );
-            }),
+                );
+              },
+            ),
           ),
         ],
       ),

@@ -32,7 +32,7 @@ class StatCard extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -43,7 +43,7 @@ class StatCard extends StatelessWidget {
                   color: color.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(8),
                 child: svgAsset != null
                     ? SvgIcon(asset: svgAsset!, size: 20, color: color)
                     : Icon(icon, color: color),
@@ -65,8 +65,8 @@ class StatCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          AppText(value, fontSize: 22, fontWeight: FontWeight.w700),
+          const SizedBox(height: 8),
+          AppText(value, fontSize: 20, fontWeight: FontWeight.w700),
         ],
       ),
     );
