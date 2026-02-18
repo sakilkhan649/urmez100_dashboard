@@ -23,29 +23,46 @@ class StatCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                decoration: BoxDecoration(color: color.withOpacity(0.12), borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 padding: const EdgeInsets.all(10),
-                child: svgAsset != null ? SvgIcon(asset: svgAsset!, size: 20, color: color) : Icon(icon, color: color),
+                child: svgAsset != null
+                    ? SvgIcon(asset: svgAsset!, size: 20, color: color)
+                    : Icon(icon, color: color),
               ),
               const SizedBox(width: 8),
-              Expanded(child: AppText(title, fontSize: 12, color: color, fontWeight: FontWeight.w600)),
-              AppText(delta, fontSize: 12, color: Colors.green, fontWeight: FontWeight.w600),
+              Expanded(
+                child: AppText(
+                  title,
+                  fontSize: 12,
+                  color: color,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              AppText(
+                delta,
+                fontSize: 12,
+                color: Colors.green,
+                fontWeight: FontWeight.w600,
+              ),
             ],
           ),
           const SizedBox(height: 10),

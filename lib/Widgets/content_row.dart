@@ -62,28 +62,18 @@ class ContentRow extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerLeft,
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+              padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
               decoration: BoxDecoration(
                 color: isPublished
-                    ? Colors.green.withOpacity(0.12)
-                    : Colors.orange.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(20),
+                    ? const Color(0xFF4CAF50)
+                    : const Color(0xFFFF5722),
+                borderRadius: BorderRadius.circular(4),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    isPublished ? Icons.check_circle : Icons.pending,
-                    size: 16,
-                    color: isPublished ? Colors.green : Colors.orange,
-                  ),
-                  const SizedBox(width: 6),
-                  AppText(
-                    status,
-                    fontSize: 12,
-                    color: isPublished ? Colors.green : Colors.orange,
-                  ),
-                ],
+              child: AppText(
+                status,
+                fontSize: 12,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),

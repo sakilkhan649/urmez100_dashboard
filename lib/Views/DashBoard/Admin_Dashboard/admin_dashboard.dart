@@ -66,96 +66,198 @@ class AdminDashboard extends StatelessWidget {
                       },
                     ),
                     SizedBox(height: 16.h),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 3,
-                          child: Container(
-                            height: 240.h,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.03),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: AppText(
-                                        'Streaming Performance',
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 6,
-                                        horizontal: 10,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.grey.shade200,
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: GestureDetector(
-                                        onTap: () => c.openCalendar(context),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(
-                                              Icons.calendar_today_outlined,
-                                              size: 14,
-                                              color: Colors.black54,
-                                            ),
-                                            const SizedBox(width: 6),
-                                            Obx(
-                                              () => AppText(
-                                                c.dateLabel.value,
-                                                fontSize: 12,
-                                                color: Colors.black54,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        if (constraints.maxWidth < 1100) {
+                          return Column(
+                            children: [
+                              Container(
+                                height: 300,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.03),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 4),
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 12),
-                                const Expanded(
-                                  child: StreamingPerformanceChart(),
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: AppText(
+                                            'Streaming Performance',
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 6,
+                                            horizontal: 10,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: Colors.grey.shade200,
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                          ),
+                                          child: GestureDetector(
+                                            onTap: () =>
+                                                c.openCalendar(context),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                const Icon(
+                                                  Icons.calendar_today_outlined,
+                                                  size: 14,
+                                                  color: Colors.black54,
+                                                ),
+                                                const SizedBox(width: 6),
+                                                Obx(
+                                                  () => AppText(
+                                                    c.dateLabel.value,
+                                                    fontSize: 12,
+                                                    color: Colors.black54,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 12),
+                                    const Expanded(
+                                      child: StreamingPerformanceChart(),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 16.w),
-                        Expanded(
-                          flex: 1,
-                          child: Obx(() {
-                            final data = Map<String, double>.from(c.watchlist);
-                            return CircleChart(
-                              data: data,
-                              colors: const [
-                                Colors.teal,
-                                Colors.green,
-                                Colors.blue,
-                              ],
-                              filterLabel: c.watchlistDayLabel.value,
-                              onFilterChange: c.setWatchlistDay,
-                            );
-                          }),
-                        ),
-                      ],
+                              ),
+                              SizedBox(height: 16.h),
+                              Obx(() {
+                                final data = Map<String, double>.from(
+                                  c.watchlist,
+                                );
+                                return CircleChart(
+                                  data: data,
+                                  colors: const [
+                                    Colors.teal,
+                                    Colors.green,
+                                    Colors.blue,
+                                  ],
+                                  filterLabel: c.watchlistDayLabel.value,
+                                  onFilterChange: c.setWatchlistDay,
+                                );
+                              }),
+                            ],
+                          );
+                        } else {
+                          return Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: Container(
+                                  height: 300,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(12),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.03),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                    ],
+                                  ),
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: AppText(
+                                              'Streaming Performance',
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 6,
+                                              horizontal: 10,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey.shade200,
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            child: GestureDetector(
+                                              onTap: () =>
+                                                  c.openCalendar(context),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  const Icon(
+                                                    Icons
+                                                        .calendar_today_outlined,
+                                                    size: 14,
+                                                    color: Colors.black54,
+                                                  ),
+                                                  const SizedBox(width: 6),
+                                                  Obx(
+                                                    () => AppText(
+                                                      c.dateLabel.value,
+                                                      fontSize: 12,
+                                                      color: Colors.black54,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 12),
+                                      const Expanded(
+                                        child: StreamingPerformanceChart(),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 16.w),
+                              Expanded(
+                                flex: 1,
+                                child: Obx(() {
+                                  final data = Map<String, double>.from(
+                                    c.watchlist,
+                                  );
+                                  return CircleChart(
+                                    data: data,
+                                    colors: const [
+                                      Colors.teal,
+                                      Colors.green,
+                                      Colors.blue,
+                                    ],
+                                    filterLabel: c.watchlistDayLabel.value,
+                                    onFilterChange: c.setWatchlistDay,
+                                  );
+                                }),
+                              ),
+                            ],
+                          );
+                        }
+                      },
                     ),
                     SizedBox(height: 16.h),
                     Container(

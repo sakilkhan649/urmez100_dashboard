@@ -59,14 +59,17 @@ class Sidebar extends StatelessWidget {
                   return InkWell(
                     onTap: () => c.setMenu(index),
                     child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 4,
+                      ),
                       padding: const EdgeInsets.symmetric(
                         vertical: 12,
-                        horizontal: 12,
+                        horizontal: 16,
                       ),
                       decoration: BoxDecoration(
                         color: selected
-                            ? AppColors.grey100
+                            ? const Color(0xFFFF5722)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -74,13 +77,16 @@ class Sidebar extends StatelessWidget {
                         children: [
                           SvgIcon(
                             asset: item.asset,
-                            color: selected ? AppColors.red100 : Colors.black54,
+                            color: selected ? Colors.white : Colors.black87,
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: 12),
                           AppText(
                             item.label,
                             fontSize: 14,
-                            color: Colors.black87,
+                            color: selected ? Colors.white : Colors.black87,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.normal,
                           ),
                         ],
                       ),
