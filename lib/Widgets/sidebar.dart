@@ -80,13 +80,17 @@ class Sidebar extends StatelessWidget {
                             color: selected ? Colors.white : Colors.black87,
                           ),
                           const SizedBox(width: 12),
-                          AppText(
-                            item.label,
-                            fontSize: 14,
-                            color: selected ? Colors.white : Colors.black87,
-                            fontWeight: selected
-                                ? FontWeight.w600
-                                : FontWeight.normal,
+                          Expanded(
+                            child: AppText(
+                              item.label,
+                              fontSize: 14,
+                              color: selected ? Colors.white : Colors.black87,
+                              fontWeight: selected
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
                       ),
